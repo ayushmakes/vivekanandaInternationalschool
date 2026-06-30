@@ -171,6 +171,42 @@ const ContentEditor: React.FC = () => {
       </div>
 
       <hr style={{ margin: '32px 0', borderTop: '1px solid #E2E8F0' }} />
+      <h2 style={{fontSize: '1.15rem', fontWeight: 600, marginBottom: '16px'}}>Search Engine Optimization (SEO)</h2>
+      
+      <div className="admin-form-group">
+        <label>SEO Title (Appears in Browser Tab)</label>
+        <input 
+          type="text" 
+          name="seoTitle"
+          value={formData.seoTitle || ''}
+          onChange={handleChange}
+          placeholder="e.g., Vivekananda International School | Empowering Minds"
+        />
+      </div>
+      
+      <div className="admin-form-group">
+        <label>SEO Meta Description</label>
+        <textarea 
+          name="seoDescription"
+          value={formData.seoDescription || ''}
+          onChange={handleChange}
+          rows={3}
+          placeholder="A brief description of your school for search engine results..."
+        />
+      </div>
+
+      <div className="admin-form-group">
+        <label>SEO Meta Keywords (Comma separated)</label>
+        <input 
+          type="text" 
+          name="seoKeywords"
+          value={formData.seoKeywords || ''}
+          onChange={handleChange}
+          placeholder="e.g., school, education, best school in city, admissions"
+        />
+      </div>
+
+      <hr style={{ margin: '32px 0', borderTop: '1px solid #E2E8F0' }} />
 
       <div className="admin-form-group">
         <label>Hero Title (Use \n for new lines)</label>

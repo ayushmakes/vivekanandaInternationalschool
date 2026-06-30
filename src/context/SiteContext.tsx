@@ -117,6 +117,9 @@ export interface SiteContent {
   aboutData: AboutData;
   testimonials: TestimonialData[];
   faqs: FAQData[];
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
 }
 
 interface SiteContextType {
@@ -136,6 +139,9 @@ const defaultContent: SiteContent = {
   brandName: "VIVEKANANDA",
   brandSubtitle: "INTERNATIONAL SCHOOL",
   brandLogoUrl: "",
+  seoTitle: "Vivekananda International School | Empowering Minds",
+  seoDescription: "Vivekananda International School provides holistic education, state-of-the-art facilities, and strong moral values for students from Playgroup to Class 10th.",
+  seoKeywords: "Vivekananda International School, best school, education, primary school, secondary school, admission",
   heroTitle: "VIVEKANANDA\nINTERNATIONAL\nSCHOOL",
   heroSubtitle: "Appointment for admission",
   admissionsOpenText: "Admissions open : Playgroup To Class 10th",
