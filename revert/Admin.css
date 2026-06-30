@@ -1,0 +1,76 @@
+import React from 'react';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+import { LayoutDashboard, FileEdit, Database, LogOut, Globe } from 'lucide-react';
+import { auth } from '../config/firebase';
+import { signOut } from 'firebase/auth';
+import './Admin.css';
+
+const AdminLayout: React.FC = () => {
+  const location = useLocation();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      // App.tsx onAuthStateChanged will handle navigation
+    } catch (error) {
+      console.error("Error signing out: ", error);
+    }
+  };
+
+  return (
+    <div className="admin-layout">
+      {/* Sidebar */}
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          <div className="logo-icon-small">V</div>
+          <h2>VIS Admin</h2>
+        </div>
+        
+        <nav className="admin-nav">
+          <Link to="/admin" className={`admin-nav-link ${location.pathname === '/admin' ? 'active' : ''}`}>
+            <LayoutDashboard size={20} /> Dashboard
+          </Link>
+          <Link to="/admin/content" className={`admin-nav-link ${location.pathname === '/admin/content' ? 'active' : ''}`}>
+            <FileEdit size={20} /> Edit Content
+          </Link>
+          <Link to="/admin/submissions" className={`admin-nav-link ${location.pathname === '/admin/submissions' ? 'active' : ''}`}>
+            <Database size={20} /> Submissions
+          </Link>
+          
+          <div className="nav-divider"></div>
+          
+          <Link to="/" className="admin-nav-link" target="_blank">
+            <Globe size={20} /> View Website
+          </Link>
+        </nav>
+        
+        <div className="admin-bottom-nav">
+          <button onClick={handleLogout} className="admin-nav-link text-red">
+            <LogOut size={20} /> Logout
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <main className="admin-main">
+        <header className="admin-header">
+          <h1 className="admin-page-title">
+            {location.pathname === '/admin' && 'Dashboard'}
+            {location.pathname === '/admin/content' && 'Content Editor'}
+            {location.pathname === '/admin/submissions' && 'Form Submissions'}
+          </h1>
+          <div className="admin-user-profile">
+            <span>Admin User</span>
+            <div className="avatar">A</div>
+          </div>
+        </header>
+        
+        <div className="admin-content-wrapper">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default AdminLayout;

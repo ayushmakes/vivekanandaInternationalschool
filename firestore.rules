@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidString(text, min, max) {
+      return text is string && text.size() >= min && text.size() <= max;
+    }
+    
+    match /site_content/{document=**} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    
+    match /submissions/{submissionId} {
+      // Extreme strict validation for incoming public form submissions to prevent spam or injection
+      allow create: if 
+        request.resource.data.keys().hasAll(['studentName', 'classApplyingFor', 'parentName', 'mobileNumber', 'email', 'city', 'message', 'createdAt']) &&
+        isValidString(request.resource.data.studentName, 1, 100) &&
+        isValidString(request.resource.data.classApplyingFor, 1, 50) &&
+        isValidString(request.resource.data.parentName, 1, 100) &&
+        isValidString(request.resource.data.mobileNumber, 5, 20) &&
+        (request.resource.data.email == '' || isValidString(request.resource.data.email, 3, 150)) &&
+        isValidString(request.resource.data.city, 1, 100) &&
+        (request.resource.data.message == '' || isValidString(request.resource.data.message, 0, 2000)) &&
+        request.resource.data.createdAt == request.time;
+        
+      // Only authenticated admins can read, update, or delete
+      allow read, update, delete: if isAuthenticated();
+    }
+  }
+}
